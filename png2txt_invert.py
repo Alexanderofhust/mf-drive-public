@@ -23,7 +23,11 @@ def decode_file(src: str, dst: str | None) -> None:
     if len(lines) < 2:
         print(f"[png2text_invert] 错误: {src} 格式不对，至少需要两行（文件名 + base64）")
         sys.exit(1)
-    name, b64 = lines[0].strip(), lines[1].strip()
+    name = lines[0].strip()
+    # 复制或自动折行可能引入空白，其他非法字符仍由严格解码检查。
+    b64 = "".join("".join(lines[1:]).split())
+    if not b64:
+        sys.exit("[png2text_invert] 错误: base64 内容为空")
     try:
         data = base64.b64decode(b64, validate=True)
     except Exception as e:
