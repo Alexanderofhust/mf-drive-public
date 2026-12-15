@@ -64,6 +64,7 @@ only cot pretrain对CoT能力的学习也会带来损失，且在当前数据量
 | 解冻 text FFN，单阶段 | 0.324   |
 | 双阶段，epoch 30      | 0.234   |
 | 双阶段，epoch 100     | 0.208   |
+| CoT FFN               | 0.105   |
 
 only cot pretrain对CoT的attn mass值反而带来损失，且随epoch增加，Attn mass值会下降
 
